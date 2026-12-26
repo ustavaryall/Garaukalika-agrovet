@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garaukalika Agrovet Center | गराउकालिका एग्रोभेट सेन्टर</title>
+  <meta name="description" content="Trusted Veterinary Medicines, Animal Healthcare & Agrovet Supplies in Mirdi, near Sagarmatha School, Waling, Syangja, Nepal." />
+
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp English & Nepali text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agro: {
+              DEFAULT: '#15803d',
+              dark: '#166534',
+              deep: '#14532d',
+              light: '#dcfce7',
+              50: '#f0fdf4',
+            },
+            medblue: {
+              DEFAULT: '#0369a1',
+              dark: '#075985',
+              light: '#e0f2fe',
+            },
+            whatsapp: {
+              DEFAULT: '#25D366',
+              dark: '#1da851',
+            },
+            mintbg: '#f6faf7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f6faf7;
+      color: #1e293b;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-agro selection:text-white">
+
+  <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+  <div class="bg-agro-deep text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Location, Phone & Daily Hours -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a href="#contact" class="inline-flex items-center gap-1.5 font-medium text-emerald-100 hover:text-white transition">
+          <span>📍</span>
+          <span data-i18n="locTop">Mirdi, near Sagarmatha School, Waling, Syangja</span>
+        </a>
+        <a href="tel:+9779763245296" class="inline-flex items-center gap-1.5 font-semibold hover:text-emerald-200 transition">
+          <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+977 9763245296</span>
+        </a>
+        <a href="https://wa.me/9779763245296" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 font-semibold text-emerald-200 hover:text-white transition">
+          <span>💬</span>
+          <span>WhatsApp</span>
+        </a>
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-emerald-100">
+          <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span data-i18n="hoursTop">Open Daily: 6:30 AM – 7:30 PM</span>
+        </span>
+      </div>
+
+      <!-- Bilingual EN / नेपाली Switcher -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center bg-white/15 rounded-full p-0.5 border border-white/25" role="group" aria-label="Language Switcher">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-0.5 rounded-full text-xs font-bold bg-white text-agro-deep transition cursor-pointer">EN</button>
+          <button id="btn-lang-np" onclick="setLanguage('np')" class="px-3 py-0.5 rounded-full text-xs font-bold text-white hover:text-emerald-200 transition cursor-pointer">नेपाली</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-agro flex items-center justify-center shadow-md group-hover:bg-agro-dark transition shrink-0">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.97 0 9-4.03 9-9 0-3.5-2-6.5-5-8-1 3.5-3.5 6-7 7-1.5.43-3 .5-4 .5 0 5.25 3.13 9.5 7 9.5z" fill="currentColor" fill-opacity="0.2"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 8h4v2h2v4h-2v2h-4v-2H8v-4h2V8z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-base sm:text-lg font-extrabold text-agro-deep leading-tight tracking-tight" data-i18n="brandName">Garaukalika Agrovet Center</span>
+            <span class="block text-xs font-medium text-slate-500" data-i18n="brandTagline">Animal Medical Store &amp; Agrovet</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#home" class="hover:text-agro transition" data-i18n="navHome">Home</a>
+          <a href="#products" class="hover:text-agro transition" data-i18n="navProducts">Products</a>
+          <a href="#services" class="hover:text-agro transition" data-i18n="navServices">Services</a>
+          <a href="#about" class="hover:text-agro transition" data-i18n="navAbout">About Us</a>
+          <a href="#faq" class="hover:text-agro transition" data-i18n="navFaq">FAQ</a>
+          <a href="#contact" class="hover:text-agro transition" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <!-- Inquiry Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-agro-light hover:bg-emerald-200 text-agro-deep font-bold px-3.5 py-2.5 rounded-xl border border-emerald-300 transition cursor-pointer" aria-label="Open Inquiry Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="hidden sm:inline text-sm" data-i18n="navCart">Inquiry Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-agro text-white rounded-full">0</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navHome">Home</a>
+      <a href="#products" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navProducts">Products</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navServices">Services</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navAbout">About Us</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-agro-light hover:text-agro-deep" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 3. HERO SECTION (Clean & General) ==================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-agro-deep via-agro-dark to-agro text-white">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span data-i18n="heroBadge">Mirdi, Near Sagarmatha School, Waling, Syangja</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+            Trusted Animal Healthcare &amp; Agrovet Center in Waling
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-100 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+            Genuine veterinary medicines, temperature-controlled cold-chain vaccines, animal healthcare supplements, and reliable agrovet supplies with honest guidance for farmers and pet owners.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#products" class="inline-flex items-center justify-center gap-2 bg-white text-agro-deep hover:bg-emerald-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span data-i18n="btnBrowse">Browse 79+ Products</span>
+            </a>
+
+            <a href="https://wa.me/9779763245296?text=Namaste%20Garaukalika%20Agrovet%20Center%2C%20I%20would%20like%20to%20inquire%20about%20products." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-base">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 005.84 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.06 21.84h-.01a9.92 9.92 0 01-5.06-1.39l-.36-.21-3.69.97.99-3.6-.24-.37a9.89 9.89 0 01-1.52-5.28c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.91 7.01c0 5.47-4.46 9.88-9.95 9.88zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              <span data-i18n="btnOrderWa">Order on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Support Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold" data-i18n="heroCardLabel">Direct Vet Support</p>
+                <p class="text-lg font-bold text-white" data-i18n="heroCardTitle">Need Dosage or Prescription Help?</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-medblue flex items-center justify-center text-white shadow-md shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-emerald-50">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-300 font-bold">✓</span>
+                <span data-i18n="heroPoint1">Send a photo of your veterinarian's prescription on WhatsApp for quick packing.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-300 font-bold">✓</span>
+                <span data-i18n="heroPoint2">Temperature-controlled 2°C–8°C cold-chain storage for livestock &amp; poultry vaccines.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-300 font-bold">✓</span>
+                <span data-i18n="heroPoint3">Honest retail &amp; farm supply serving Waling and Syangja daily.</span>
+              </li>
+            </ul>
+            <a href="tel:+9779763245296" class="w-full inline-flex items-center justify-center gap-2 bg-medblue hover:bg-medblue-dark text-white font-semibold py-3 px-4 rounded-xl transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span data-i18n="btnCallNow">Call Store: +977 9763245296</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Trust Badges -->
+      <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-white/10 rounded-xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-lg bg-emerald-400/20 flex items-center justify-center text-2xl shrink-0">✅</div>
+          <div>
+            <p class="text-base font-extrabold text-white" data-i18n="badge1Title">Genuine Medicines</p>
+            <p class="text-xs sm:text-sm text-emerald-100" data-i18n="badge1Sub">100% authentic &amp; fresh batch</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-lg bg-sky-400/20 flex items-center justify-center text-2xl shrink-0">❄️</div>
+          <div>
+            <p class="text-base font-extrabold text-white" data-i18n="badge2Title">Cold-Chain Vaccines</p>
+            <p class="text-xs sm:text-sm text-emerald-100" data-i18n="badge2Sub">Strict 2°C–8°C refrigeration</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-lg bg-emerald-400/20 flex items-center justify-center text-2xl shrink-0">🩺</div>
+          <div>
+            <p class="text-base font-extrabold text-white" data-i18n="badge3Title">Vet Guidance</p>
+            <p class="text-xs sm:text-sm text-emerald-100" data-i18n="badge3Sub">Honest dosage &amp; care advice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BROWSE BY ANIMAL / SPECIES ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-medblue bg-medblue-light px-3 py-1 rounded-full" data-i18n="animalBadge">Browse by Animal &amp; Farming</span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="animalTitle">Select Category</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base" data-i18n="animalSub">Click any card below to quickly filter matching medicines, vaccines, feeds, or supplies.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <button onclick="filterByAnimal('cattle')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-agro-light flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🐄</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniCattle">Cattle &amp; Dairy</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniCattleSub">गाई / भैंसी</p>
+      </button>
+
+      <button onclick="filterByAnimal('goat')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-agro-light flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🐐</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniGoat">Goats &amp; Sheep</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniGoatSub">बाख्रा / भेडा</p>
+      </button>
+
+      <button onclick="filterByAnimal('poultry')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-agro-light flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🐔</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniPoultry">Poultry</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniPoultrySub">कुखुरा पालन</p>
+      </button>
+
+      <button onclick="filterByAnimal('pigfish')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🐖</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniPigFish">Pig &amp; Fish</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniPigFishSub">बंगुर र माछा</p>
+      </button>
+
+      <button onclick="filterByAnimal('pets')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-medblue-light flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🐕</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniPets">Dogs &amp; Cats</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniPetsSub">कुकुर र बिरालो</p>
+      </button>
+
+      <button onclick="filterByAnimal('farming')" class="group bg-white hover:bg-agro-50 border-2 border-slate-200 hover:border-agro rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition cursor-pointer">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition">🌱</div>
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="aniFarming">Vegetable Farming</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="aniFarmingSub">तरकारी खेती र बीउ</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PRODUCTS CATALOG (79+ Real Products, Search, Sort & Pagination) ==================== -->
+  <section id="products" class="bg-white border-y border-slate-200 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header, Search Bar & Price Sort -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-agro bg-agro-light px-3 py-1 rounded-full" data-i18n="catBadge">Product Catalog</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="catTitle">All Agrovet &amp; Veterinary Products</h2>
+          <p id="product-count-info" class="text-xs sm:text-sm text-slate-500 mt-1">Showing 16 of 79 products</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <!-- Live Search Input -->
+          <div class="relative flex-1 sm:w-80">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="product-search" type="text" oninput="handleFilterChange()" placeholder="खोज्नुहोस्: काउली, दाना, जुका, क्याल्सियम, खोप..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-agro focus:ring-2 focus:ring-agro/20 outline-none text-sm bg-mintbg" />
+          </div>
+
+          <!-- Price Sort Dropdown -->
+          <select id="product-sort" onchange="renderProducts()" class="px-4 py-3 rounded-xl border border-slate-300 bg-mintbg text-sm font-semibold text-slate-700 focus:border-agro focus:ring-2 focus:ring-agro/20 outline-none cursor-pointer">
+            <option value="default" data-i18n="sortDefault">Sort: Default</option>
+            <option value="price-asc" data-i18n="sortLowHigh">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sortHighLow">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs with Live Counts -->
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2 mb-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Active Animal Filter Banner -->
+      <div id="active-animal-banner" class="hidden mb-6 flex items-center justify-between bg-medblue-light border border-sky-200 text-medblue-dark px-4 py-3 rounded-xl text-sm font-medium">
+        <span><span data-i18n="filteringAnimal">Showing products for:</span> <strong id="active-animal-name"></strong></span>
+        <button onclick="clearAnimalFilter()" class="text-xs font-bold underline hover:text-slate-900 cursor-pointer" data-i18n="showAllAnimals">Show All</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Pagination / Show More Controls -->
+      <div id="pagination-controls" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-products" class="hidden text-center py-12 bg-mintbg rounded-2xl border border-slate-200">
+        <p class="text-4xl mb-3">🔍</p>
+        <p class="text-lg font-bold text-slate-800" data-i18n="emptyTitle">No matching products found</p>
+        <p class="text-sm text-slate-500 mt-1" data-i18n="emptySub">Try clearing your search or contact us on WhatsApp — we stock many more items in-store.</p>
+        <button onclick="resetAllFilters()" class="mt-4 bg-agro text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-agro-dark transition cursor-pointer" data-i18n="btnReset">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SERVICES SECTION ==================== -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-medblue bg-medblue-light px-3 py-1 rounded-full" data-i18n="srvBadge">Our Services</span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="srvTitle">Complete Support for Farmers &amp; Pet Owners</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base" data-i18n="srvSub">Practical advice, reliable cold-chain vaccines, and seasonal agricultural supplies under one roof.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-agro-light text-agro flex items-center justify-center text-2xl mb-4">🩺</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="srv1Title">Veterinary Medicine &amp; Dosage Guidance</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv1Desc">Clear dosage instructions, deworming schedules, and prescription fulfillment for livestock and pets.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-medblue-light text-medblue flex items-center justify-center text-2xl mb-4">❄️</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="srv2Title">Cold-Chain Vaccination Support</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv2Desc">Strict 2°C–8°C vaccine storage for FMD, PPR, and Ranikhet/ND with ice-pack packing for safe transport.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-4">🐄</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="srv3Title">Livestock &amp; Poultry Care Advice</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv3Desc">Practical nutrition, mineral supplementation, and poultry feed (dana) planning for healthy farm growth.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-agro-dark flex items-center justify-center text-2xl mb-4">🌱</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="srv4Title">Seasonal Seeds &amp; Nursery Supply</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="srv4Desc">Healthy seasonal vegetable seedlings (biruwa) and quality seeds available for kitchen gardens and commercial farms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ABOUT US SECTION ==================== -->
+  <section id="about" class="bg-white border-y border-slate-200 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-agro bg-agro-light px-3 py-1 rounded-full" data-i18n="aboutBadge">About Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight" data-i18n="aboutTitle">
+            Family-Run Agrovet Serving Waling &amp; Syangja
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="aboutDesc1">
+            Run by proprietors Durga Pangeni and his son Utsab Pangeni, Garaukalika Agrovet Center is committed to serving livestock farmers, poultry growers, vegetable farmers, and pet owners in Mirdi, Waling, and across Syangja district.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="aboutDesc2">
+            Located in Mirdi near Sagarmatha School, we focus on 100% genuine stock, reliable cold-chain vaccine storage, and honest, practical advice so every farmer gets dependable results at fair prices.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-agro-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-agro text-white flex items-center justify-center text-xl font-extrabold shadow-md shrink-0">
+                DP
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-agro" data-i18n="ownersLabel">Proprietors</p>
+                <h3 class="text-lg font-extrabold text-slate-900" data-i18n="ownersNames">Durga Pangeni &amp; Utsab Pangeni</h3>
+                <p class="text-xs text-slate-600" data-i18n="ownersSub">Garaukalika Agrovet Center</p>
+              </div>
+            </div>
+            <div class="border-t border-emerald-200 pt-4 space-y-2.5 text-sm text-slate-700">
+              <p class="flex items-start gap-2">
+                <span>📍</span>
+                <span data-i18n="fullAddress">Mirdi, near Sagarmatha School, Waling, Syangja, Nepal</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <span>📞</span>
+                <a href="tel:+9779763245296" class="font-semibold text-agro-deep hover:underline">+977 9763245296</a>
+              </p>
+              <p class="flex items-start gap-2">
+                <span>🕒</span>
+                <span data-i18n="hoursTop">Open Daily: 6:30 AM – 7:30 PM</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. TRUSTED PARTNER BRANDS STRIP ==================== -->
+  <section id="brands" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="brandsTitle">Trusted Partner Brands</h2>
+      <p class="text-sm text-slate-500 mt-1" data-i18n="brandsSub">We stock genuine veterinary medicines, vaccines, supplements, and feeds from leading brands.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">MDH Pharmaceuticals</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Ayurvet (Dabur)</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Virbac</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Hester Biosciences</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Indian Herbs</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Shakti (Nimbus)</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Sunaulo Feed</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Himalaya</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Drools</div>
+      <div class="bg-white border border-slate-200 rounded-xl py-3.5 px-3 text-center font-bold text-slate-700 text-sm shadow-xs hover:border-agro transition">Royal Canin</div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FAQ ACCORDION ==================== -->
+  <section id="faq" class="bg-white border-t border-slate-200 py-14 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-medblue bg-medblue-light px-3 py-1 rounded-full" data-i18n="faqBadge">Common Questions</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="faqTitle">Frequently Asked Questions</h2>
+      </div>
+
+      <div id="faq-container" class="space-y-3">
+        <!-- Rendered dynamically by JS for full EN / NP bilingual support -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. CONTACT & LOCATION SECTION ==================== -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-agro bg-agro-light px-3 py-1 rounded-full" data-i18n="contactBadge">Visit or Contact Us</span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="contactTitle">Garaukalika Agrovet Center</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base" data-i18n="contactSub">Visit our store in Mirdi, Waling, call us directly, or send a quick inquiry below.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Store Details & Map Card -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <span class="text-2xl">👤</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-i18n="ownersLabel">Proprietors</h3>
+              <p class="text-sm text-slate-600 mt-0.5" data-i18n="ownersNames">Durga Pangeni &amp; Utsab Pangeni</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <span class="text-2xl">📍</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-i18n="addrLabel">Store Address</h3>
+              <p class="text-sm text-slate-600 mt-0.5" data-i18n="fullAddress">Mirdi, near Sagarmatha School, Waling, Syangja, Nepal</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <span class="text-2xl">📞</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-i18n="phoneLabel">Phone &amp; WhatsApp</h3>
+              <p class="text-sm text-slate-600 mt-0.5"><a href="tel:+9779763245296" class="hover:text-agro font-semibold">+977 9763245296</a></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <span class="text-2xl">🕒</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-i18n="hoursLabel">Opening Hours</h3>
+              <p class="text-sm text-slate-600 mt-0.5" data-i18n="hoursTop">Open Daily: 6:30 AM – 7:30 PM</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="tel:+9779763245296" class="flex-1 inline-flex items-center justify-center gap-2 bg-agro hover:bg-agro-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+              📞 <span data-i18n="callShort">Call Now</span>
+            </a>
+            <a href="https://wa.me/9779763245296" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Maps Card -->
+        <div class="bg-agro-50 border border-emerald-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-agro-deep text-sm" data-i18n="mapTitle">Find Us on Google Maps</p>
+            <p class="text-xs text-slate-600 mt-0.5" data-i18n="locTop">Mirdi, near Sagarmatha School, Waling, Syangja</p>
+          </div>
+          <a href="https://maps.google.com/?q=Mirdi+Waling+Syangja+Nepal" target="_blank" rel="noopener" class="shrink-0 bg-white hover:bg-agro hover:text-white text-agro-deep font-bold text-xs px-4 py-2.5 rounded-xl border border-emerald-300 shadow-sm transition" data-i18n="openMap">
+            Open Map ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Inquiry Form -->
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1" data-i18n="formTitle">Send a Quick Inquiry</h3>
+        <p class="text-sm text-slate-500 mb-5" data-i18n="formSub">Ask about medicine availability, vaccines, feed, or seasonal seedlings.</p>
+
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblName">Your Name *</label>
+              <input id="inq-name" type="text" required placeholder="e.g. Hari Prasad Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-mintbg focus:border-agro focus:ring-2 focus:ring-agro/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblPhone">Phone / WhatsApp Number *</label>
+              <input id="inq-phone" type="tel" required placeholder="e.g. 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-mintbg focus:border-agro focus:ring-2 focus:ring-agro/20 outline-none text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblMsg">Message / Required Items *</label>
+            <textarea id="inq-msg" rows="4" required placeholder="Tell us what medicines, vaccines, or supplies you need..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-mintbg focus:border-agro focus:ring-2 focus:ring-agro/20 outline-none text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto bg-agro hover:bg-agro-dark text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition cursor-pointer" data-i18n="btnSendInq">
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Brand & Registration -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-white" data-i18n="brandName">Garaukalika Agrovet Center</h3>
+          <p class="text-xs leading-relaxed text-slate-400" data-i18n="footerDesc">
+            Trusted animal medical store and agrovet center in Mirdi, Waling, Syangja offering genuine veterinary medicines, cold-chain vaccines, and farm supplies.
+          </p>
+          <div class="text-xs text-slate-400 space-y-1 pt-2">
+            <p><strong class="text-slate-200" data-i18n="ownersLabel">Proprietors:</strong> <span data-i18n="ownersNames">Durga Pangeni &amp; Utsab Pangeni</span></p>
+            <p><strong class="text-slate-200" data-i18n="phoneLabel">Phone &amp; WhatsApp:</strong> <a href="tel:+9779763245296" class="hover:text-emerald-400">+977 9763245296</a></p>
+            <p><strong class="text-slate-200">DDA Licensed / Agrovet Reg. No.:</strong> [Insert Reg. No.]</p>
+            <p><strong class="text-slate-200">PAN No.:</strong> [Insert PAN No.]</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4" data-i18n="footerLinks">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-emerald-400 transition" data-i18n="navHome">Home</a></li>
+            <li><a href="#products" class="hover:text-emerald-400 transition" data-i18n="navProducts">Products</a></li>
+            <li><a href="#services" class="hover:text-emerald-400 transition" data-i18n="navServices">Services</a></li>
+            <li><a href="#about" class="hover:text-emerald-400 transition" data-i18n="navAbout">About Us</a></li>
+            <li><a href="#faq" class="hover:text-emerald-400 transition" data-i18n="navFaq">FAQ</a></li>
+            <li><a href="#contact" class="hover:text-emerald-400 transition" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Product Categories -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4" data-i18n="footerCats">Categories</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="jumpToCategory('medicines')" class="hover:text-emerald-400 transition cursor-pointer">पशु औषधि (Medicines)</button></li>
+            <li><button onclick="jumpToCategory('vaccines')" class="hover:text-emerald-400 transition cursor-pointer">खोपहरू (Vaccines)</button></li>
+            <li><button onclick="jumpToCategory('supplements')" class="hover:text-emerald-400 transition cursor-pointer">भिटामिन र क्याल्सियम</button></li>
+            <li><button onclick="jumpToCategory('feed')" class="hover:text-emerald-400 transition cursor-pointer">दाना र पशु आहार</button></li>
+            <li><button onclick="jumpToCategory('seedlings')" class="hover:text-emerald-400 transition cursor-pointer">तरकारीका बिरुवा (Biruwa)</button></li>
+            <li><button onclick="jumpToCategory('pets')" class="hover:text-emerald-400 transition cursor-pointer">कुकुर र बिरालो हेरचाह</button></li>
+            <li><button onclick="jumpToCategory('tools')" class="hover:text-emerald-400 transition cursor-pointer">बीउ र कृषि उपकरण</button></li>
+          </ul>
+        </div>
+
+        <!-- Payment Methods -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4" data-i18n="footerPay">Accepted Payments</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-slate-800 border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg text-emerald-300">Cash on Delivery</span>
+            <span class="bg-slate-800 border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg text-green-400">eSewa</span>
+            <span class="bg-slate-800 border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg text-purple-300">Khalti</span>
+            <span class="bg-slate-800 border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg text-red-300">Fonepay / Bank</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Veterinary Medical Disclaimer -->
+      <div class="mt-8 bg-slate-800/70 border border-slate-700 rounded-xl p-4 text-xs text-slate-400 leading-relaxed">
+        <strong class="text-amber-300" data-i18n="disclaimerTitle">Veterinary Medical Disclaimer:</strong>
+        <span data-i18n="disclaimerText">Product information on this website is for general reference only. Prescription veterinary medicines, antibiotics, and vaccines should only be used under the guidance and dosage advice of a qualified veterinarian.</span>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© 2026 Garaukalika Agrovet Center (गराउकालिका एग्रोभेट सेन्टर). All rights reserved.</p>
+        <p>Mirdi, Waling, Syangja • Durga Pangeni &amp; Utsab Pangeni • +977 9763245296</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 12. FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/9779763245296?text=Namaste%20Garaukalika%20Agrovet%20Center%2C%20I%20would%20like%20to%20inquire%20about%20products." target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-4 py-3.5 rounded-full shadow-2xl transition hover:scale-105" aria-label="Chat on WhatsApp">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 005.84 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.06 21.84h-.01a9.92 9.92 0 01-5.06-1.39l-.36-.21-3.69.97.99-3.6-.24-.37a9.89 9.89 0 01-1.52-5.28c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.91 7.01c0 5.47-4.46 9.88-9.95 9.88zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span class="hidden sm:inline text-sm">WhatsApp</span>
+  </a>
+
+  <!-- ==================== INQUIRY CART DRAWER ==================== -->
+  <div id="cart-overlay" onclick="closeCart()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-agro text-white">
+      <div>
+        <h3 class="font-extrabold text-lg" data-i18n="cartTitle">Your Inquiry Cart</h3>
+        <p class="text-xs text-emerald-100" data-i18n="cartSub">Review items &amp; send order on WhatsApp</p>
+      </div>
+      <button onclick="closeCart()" class="p-2 rounded-lg hover:bg-white/15 transition cursor-pointer text-lg font-bold" aria-label="Close Cart">✕</button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3 custom-scroll"></div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 border-t border-slate-200 bg-mintbg space-y-3">
+      <!-- Estimated Total -->
+      <div class="flex items-center justify-between bg-white border border-emerald-200 rounded-xl px-4 py-3">
+        <span class="text-sm font-bold text-slate-700" data-i18n="cartTotalLabel">Estimated Total:</span>
+        <span id="cart-total-price" class="text-lg font-extrabold text-agro-deep">रू 0</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="cart-customer-name" type="text" placeholder="Your Name (Optional)" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-xs focus:border-agro outline-none" />
+        <input id="cart-customer-loc" type="text" placeholder="Village / Ward (Optional)" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-xs focus:border-agro outline-none" />
+      </div>
+
+      <button onclick="sendCartToWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition cursor-pointer">
+        <span>💬</span>
+        <span data-i18n="btnSendWaCart">Send Order on WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = "9779763245296";
+
+    // --- Full 79-Product Catalog with Nepali Names & Real Nepal Market Prices (रू) ---
+    const PRODUCTS = [
+      // A. पशु औषधि (medicines - 14 items)
+      { id: 1, nameNp: "अल्बोकिल बोलस (जुकाको औषधि)", nameEn: "Albokil Albendazole Dewormer Bolus", brand: "MDH", pack: "४ ट्याब्लेट पत्ता", price: 150, category: "medicines", animals: ["cattle", "goat"], icon: "💊", tags: "juka dewormer bolus albendazole" },
+      { id: 2, nameNp: "फेन्टास-३ बोलस (गाई/भैंसी जुकाको औषधि)", nameEn: "Intas Fentas-3 Fenbendazole 3g", brand: "Intas", pack: "१ बोलस", price: 110, category: "medicines", animals: ["cattle"], icon: "💊", tags: "juka gai bhaisi fenbendazole" },
+      { id: 3, nameNp: "फेनक्योर ट्याब्लेट (बाख्रा/पाठा जुकाको औषधि)", nameEn: "Fencure Fenbendazole Tablets", brand: "MDH", pack: "१० ट्याब्लेट पत्ता", price: 120, category: "medicines", animals: ["goat"], icon: "💊", tags: "juka bakhra patha" },
+      { id: 4, nameNp: "आइभी म्याक ड्रेन्च (आइभरमेक्टिन झोल)", nameEn: "IV MACH Ivermectin 0.08% Oral Solution", brand: "MDH", pack: "३० मि.लि.", price: 100, category: "medicines", animals: ["goat", "cattle"], icon: "🧪", tags: "juka kirna ivermectin" },
+      { id: 5, nameNp: "एड्जनाइड-एल झोल (कलेजो र आन्द्राको जुका)", nameEn: "Adzanide-L Oxyclozanide + Levamisole", brand: "MDH", pack: "१ लिटर", price: 950, category: "medicines", animals: ["cattle", "goat"], icon: "🧪", tags: "namle juka fluke" },
+      { id: 6, nameNp: "अक्सिलिभ-एल बोलस (नामले र जुकाको औषधि)", nameEn: "Oxiliv-L Fluke & Worm Bolus Box", brand: "Livecare", pack: "१०×४ बोलस बक्स", price: 1600, category: "medicines", animals: ["cattle", "goat"], icon: "📦", tags: "namle juka bolus" },
+      { id: 7, nameNp: "प्राजिबेन ट्याब्लेट (जुकाको औषधि बक्स)", nameEn: "Praziben Praziquantel + Albendazole", brand: "Livecare", pack: "१०×४ ट्याब्लेट बक्स", price: 1000, category: "medicines", animals: ["goat", "cattle"], icon: "📦", tags: "juka tablet" },
+      { id: 8, nameNp: "म्यास्टिलेप हर्बल थुनेलो जेल", nameEn: "Mastilep Herbal Mastitis Gel", brand: "Ayurvet", pack: "१२५ ग्राम ट्युब", price: 280, category: "medicines", animals: ["cattle", "goat"], icon: "🧴", tags: "thunelo mastitis gel" },
+      { id: 9, nameNp: "म्यामिफ्लाम क्रिम (थुन सुन्निने र घाउको मलम)", nameEn: "Mammiflam Udder & Wound Cream", brand: "Indian Herbs", pack: "५० ग्राम ट्युब", price: 150, category: "medicines", animals: ["cattle", "goat"], icon: "🧴", tags: "thunelo ghau cream" },
+      { id: 10, nameNp: "एम्प्रोभिट-के पाउडर (कुखुराको रगत छेर्ने औषधि)", nameEn: "Amprovit-K Anticoccidial Powder", brand: "Livecare", pack: "३० ग्राम प्याकेट", price: 140, category: "medicines", animals: ["poultry"], icon: "🩺", tags: "kukhura ragat cherne coccidiosis" },
+      { id: 11, nameNp: "एम्प्रोल-के पाउडर (कक्सिडियोसिस औषधि)", nameEn: "Amprol-K Amprolium 20% Powder", brand: "MDH", pack: "१५० ग्राम प्याकेट", price: 250, category: "medicines", animals: ["poultry"], icon: "🩺", tags: "kukhura cherne" },
+      { id: 12, nameNp: "एक्सपार-एन झोल (साल झार्ने र पाठेघर सफा गर्ने)", nameEn: "Exapar-N Uterine Cleanser Liquid", brand: "Ayurvet", pack: "२५० मि.लि.", price: 480, category: "medicines", animals: ["cattle", "goat"], icon: "🧪", tags: "sal jharne patheghar" },
+      { id: 13, nameNp: "बोभिटस झोल (रुघाखोकी र श्वासप्रश्वास टोनिक)", nameEn: "Bovituss Respiratory Tonic", brand: "Ayurvet", pack: "३०० मि.लि.", price: 175, category: "medicines", animals: ["cattle", "goat"], icon: "🧪", tags: "rugha khoki swas" },
+      { id: 14, nameNp: "पायाप्रो हर्बल बोलस (दूध बढाउने ट्याब्लेट)", nameEn: "Payapro Herbal Galactagogue Bolus", brand: "Ayurvet", pack: "४ बोलस पत्ता", price: 450, category: "medicines", animals: ["cattle", "goat"], icon: "💊", tags: "dudh badhaune milk" },
+
+      // B. खोपहरू (vaccines - 8 items, cold-chain)
+      { id: 15, nameNp: "रानीखेत खोप I-2 (थर्मोस्टेबल)", nameEn: "Ranikhet Disease Vaccine I-2 (Nepal Made)", brand: "NVPL Nepal", pack: "१०० डोज भायल", price: 60, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop ranikhet kukhura" },
+      { id: 16, nameNp: "हेस्टर आर-२-बी रानीखेत खोप", nameEn: "Hester Live R2B Newcastle Vaccine", brand: "Hester", pack: "१००० डोज भायल", price: 450, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop ranikhet r2b" },
+      { id: 17, nameNp: "हेस्टर एच-१२० ब्रोन्काइटिस खोप", nameEn: "Hester Live H120 IB Vaccine", brand: "Hester", pack: "१००० डोज भायल", price: 550, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop bronchitis" },
+      { id: 18, nameNp: "हेस्टर एस-वन टाइफाइड खोप", nameEn: "Hester Live S-One Fowl Typhoid Vaccine", brand: "Hester", pack: "१००० डोज भायल", price: 950, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop typhoid salmonella" },
+      { id: 19, nameNp: "नोबिलिस एमए-५ + क्लोन ३० खोप", nameEn: "Nobilis Ma5 + Clone 30 ND+IB Vaccine", brand: "MSD", pack: "१००० डोज भायल", price: 1600, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop nd ib" },
+      { id: 20, nameNp: "हेस्टर कोराइजा खोप", nameEn: "Hester Inactivated Coryza Vaccine", brand: "Hester", pack: "५०० डोज बोतल", price: 1800, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop coryza" },
+      { id: 21, nameNp: "हेस्टर फौल कोलेरा खोप", nameEn: "Hester Inactivated FC3 Fowl Cholera", brand: "Hester", pack: "५०० डोज बोतल", price: 1600, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop cholera" },
+      { id: 22, nameNp: "हेस्टर मारेक्स रोग खोप", nameEn: "Hester MD-HVT Marek's Disease Vaccine", brand: "Hester", pack: "१००० डोज भायल", price: 1500, category: "vaccines", animals: ["poultry"], icon: "💉", coldChain: true, tags: "khop mareks" },
+
+      // C. भिटामिन, क्याल्सियम र मिनरल (supplements - 15 items)
+      { id: 23, nameNp: "ल्याक्टोक्याल-एडी३ झोल क्याल्सियम", nameEn: "Lactocal-AD3 Liquid Calcium", brand: "MDH", pack: "१ लिटर बोतल", price: 480, category: "supplements", animals: ["cattle", "goat", "poultry"], icon: "🥛", tags: "calcium dudh" },
+      { id: 24, nameNp: "क्यालमोर गोल्ड झोल क्याल्सियम", nameEn: "Calmore Gold Liquid Calcium", brand: "Indian Herbs", pack: "१ लिटर बोतल", price: 415, category: "supplements", animals: ["cattle", "goat"], icon: "🥛", tags: "calcium dudh" },
+      { id: 25, nameNp: "भिर्ब्याक क्याल्गोफस क्याल्सियम झोल", nameEn: "Virbac Calgophos Liquid Supplement", brand: "Virbac", pack: "१ लिटर बोतल", price: 1100, category: "supplements", animals: ["cattle", "poultry"], icon: "🥛", tags: "calcium phosphorus" },
+      { id: 26, nameNp: "मेडिप्लेक्स बी-कम्प्लेक्स झोल", nameEn: "Mediplex B-Complex + Amino Acid", brand: "MDH", pack: "५०० मि.लि.", price: 350, category: "supplements", animals: ["poultry", "cattle", "goat"], icon: "⚡", tags: "vitamin b-complex" },
+      { id: 27, nameNp: "इनर्जी प्लस इलेक्ट्रोलाइट पाउडर", nameEn: "Energy Plus Water Soluble Electrolyte", brand: "Livecare", pack: "२०० ग्राम प्याकेट", price: 190, category: "supplements", animals: ["poultry", "cattle", "goat"], icon: "⚡", tags: "garmi electrolyte thakai" },
+      { id: 28, nameNp: "इलेक्ट्रोलाइट पाउडर (ठूलो प्याक)", nameEn: "Poultry & Livestock Electrolyte Powder", brand: "Vet Care", pack: "५०० ग्राम प्याकेट", price: 160, category: "supplements", animals: ["poultry", "cattle"], icon: "⚡", tags: "electrolyte garmi" },
+      { id: 29, nameNp: "लिभोल कलेजो टोनिक पाउडर", nameEn: "Livol Herbal Liver Tonic Powder", brand: "Indian Herbs", pack: "१०० ग्राम प्याकेट", price: 100, category: "supplements", animals: ["cattle", "goat", "poultry"], icon: "🌿", tags: "kalejo liver bhok" },
+      { id: 30, nameNp: "सुपरलिभ कलेजो टोनिक झोल", nameEn: "Superliv Liquid Liver Tonic", brand: "Ayurvet", pack: "१ लिटर बोतल", price: 1920, category: "supplements", animals: ["poultry", "cattle"], icon: "🌿", tags: "kalejo liver" },
+      { id: 31, nameNp: "रुचाम्याक्स भोक लगाउने र पाचन पाउडर", nameEn: "Ruchamax Appetite & Digestive Powder", brand: "Ayurvet", pack: "१ केजी प्याकेट", price: 1800, category: "supplements", animals: ["cattle", "goat"], icon: "🌿", tags: "bhok pachan pet" },
+      { id: 32, nameNp: "फुलमिन गोल्ड मिनरल मिक्सचर", nameEn: "Fullmin Gold Chelated Mineral Mixture", brand: "Indian Herbs", pack: "१.२ केजी प्याकेट", price: 535, category: "supplements", animals: ["cattle", "goat"], icon: "🌾", tags: "mineral dudh motaune" },
+      { id: 33, nameNp: "केमिन मिनरल मिक्सचर प्रिमिक्स", nameEn: "Kemin Mineral Mixture Feed Premix", brand: "Kemin", pack: "१ केजी प्याकेट", price: 600, category: "supplements", animals: ["cattle", "goat", "poultry"], icon: "🌾", tags: "mineral premix" },
+      { id: 34, nameNp: "भिटाधन भिटामिन झोल", nameEn: "Vitadhan Multi-Vitamin Liquid", brand: "Ayurvet", pack: "५०० मि.लि.", price: 1280, category: "supplements", animals: ["poultry", "cattle"], icon: "⚡", tags: "vitamin" },
+      { id: 35, nameNp: "भेन्किज स्ट्रेसभेल झोल (तनाव कम गर्ने)", nameEn: "Venky's Stresvel Anti-Stress Liquid", brand: "Venky's", pack: "१ लिटर बोतल", price: 700, category: "supplements", animals: ["poultry"], icon: "🧪", tags: "stress kukhura" },
+      { id: 36, nameNp: "रेस्टोबल रोग प्रतिरोधात्मक झोल", nameEn: "Restobal Herbal Immunity Liquid", brand: "Ayurvet", pack: "५०० मि.लि.", price: 270, category: "supplements", animals: ["cattle", "goat", "poultry"], icon: "🛡️", tags: "immunity takat" },
+      { id: 37, nameNp: "स्ट्रेसचेक एएफएस झोल", nameEn: "Stresscheck AFS Anti-Stress Liquid", brand: "Indian Herbs", pack: "५०० मि.लि.", price: 270, category: "supplements", animals: ["poultry", "cattle"], icon: "🛡️", tags: "stress garmi" },
+
+      // D. दाना र पशु आहार (feed - 11 items)
+      { id: 38, nameNp: "ब्रोइलर प्रि-स्टार्टर दाना (B-0)", nameEn: "Broiler Pre-Starter Crumble Dana B0", brand: "Shakti / Nimbus", pack: "५० केजी बोरा", price: 4250, category: "feed", animals: ["poultry"], icon: "🌽", tags: "dana kukhura b0 broiler" },
+      { id: 39, nameNp: "ब्रोइलर स्टार्टर दाना (B-1)", nameEn: "Broiler Starter Pellet Dana B1", brand: "Shakti / Nimbus", pack: "५० केजी बोरा", price: 4150, category: "feed", animals: ["poultry"], icon: "🌽", tags: "dana kukhura b1 broiler" },
+      { id: 40, nameNp: "शक्ति ब्रोइलर फिनिसर दाना (B-2)", nameEn: "Shakti BS-B2 Broiler Finisher Pellet", brand: "Shakti (Nimbus)", pack: "५० केजी बोरा", price: 4050, category: "feed", animals: ["poultry"], icon: "🌽", tags: "dana kukhura b2 broiler" },
+      { id: 41, nameNp: "सुनौलो लेयर्स स्टार्टर दाना (L-1)", nameEn: "Sunaulo L1 Layers Starter Crumble", brand: "Sunaulo", pack: "५० केजी बोरा", price: 3600, category: "feed", animals: ["poultry"], icon: "🥚", tags: "dana layer anda l1" },
+      { id: 42, nameNp: "सुनौलो लेयर्स ग्रोवर दाना (L-2)", nameEn: "Sunaulo L2 Layers Grower Pellet", brand: "Sunaulo", pack: "५० केजी बोरा", price: 3300, category: "feed", animals: ["poultry"], icon: "🥚", tags: "dana layer l2" },
+      { id: 43, nameNp: "सुनौलो गिरिराज / लोकल स्टार्टर दाना (G-1)", nameEn: "Sunaulo G1 Giriraj & Local Chick Dana", brand: "Sunaulo", pack: "५० केजी बोरा", price: 2350, category: "feed", animals: ["poultry"], icon: "🐤", tags: "dana giriraj local kukhura" },
+      { id: 44, nameNp: "वञ्जुला पशु आहार (गाई/भैंसी दाना)", nameEn: "Vanjula Bypass Protein Cattle Feed", brand: "Vanjula", pack: "५० केजी बोरा", price: 2900, category: "feed", animals: ["cattle"], icon: "🐄", tags: "dana pashu aahar gai bhaisi" },
+      { id: 45, nameNp: "सुनौलो बंगुर प्रि-स्टार्टर दाना", nameEn: "Sunaulo Pig Pre-Starter Pellet Dana", brand: "Sunaulo", pack: "५० केजी बोरा", price: 3900, category: "feed", animals: ["pigfish"], icon: "🐖", tags: "dana bangur pig" },
+      { id: 46, nameNp: "सुनौलो बंगुर गेस्टेसन दाना", nameEn: "Sunaulo Pig Gestation Pellet Dana", brand: "Sunaulo", pack: "५० केजी बोरा", price: 3250, category: "feed", animals: ["pigfish"], icon: "🐖", tags: "dana bangur pig" },
+      { id: 47, nameNp: "मीन दाना तैरने माछा दाना (C3)", nameEn: "Meen Dana Floating Fish Feed C3", brand: "Shreenagar", pack: "२५ केजी बोरा", price: 2425, category: "feed", animals: ["pigfish"], icon: "🐟", tags: "dana machha fish" },
+      { id: 48, nameNp: "विराट डुब्ने माछा दाना (२ मि.मि.)", nameEn: "Birat Sinking Fish Feed 2mm", brand: "Birat Feed", pack: "५० केजी बोरा", price: 3100, category: "feed", animals: ["pigfish"], icon: "🐟", tags: "dana machha fish" },
+
+      // E. तरकारीका बिरुवा / बेर्ना (seedlings - 12 items, seasonal)
+      { id: 49, nameNp: "काउलीको बिरुवा (हाइब्रिड सेल ट्रे)", nameEn: "Hybrid Cauliflower Seedling (Cauli Biruwa)", brand: "Local Nursery", pack: "प्रति बोट", price: 3, category: "seedlings", animals: ["farming"], icon: "🥦", seasonal: true, tags: "biruwa kauli cauli berna" },
+      { id: 50, nameNp: "काउलीको बिरुवा (लोकल जात)", nameEn: "Local Cauliflower Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 2, category: "seedlings", animals: ["farming"], icon: "🥦", seasonal: true, tags: "biruwa kauli cauli" },
+      { id: 51, nameNp: "बन्दाको बिरुवा (हाइब्रिड)", nameEn: "Hybrid Cabbage Seedling (Banda Biruwa)", brand: "Local Nursery", pack: "प्रति बोट", price: 3, category: "seedlings", animals: ["farming"], icon: "🥬", seasonal: true, tags: "biruwa banda cabbage" },
+      { id: 52, nameNp: "ब्रोकाउलीको बिरुवा (हाइब्रिड)", nameEn: "Hybrid Broccoli Seedling (Broccoli Biruwa)", brand: "Local Nursery", pack: "प्रति बोट", price: 3, category: "seedlings", animals: ["farming"], icon: "🥦", seasonal: true, tags: "biruwa broccoli" },
+      { id: 53, nameNp: "प्याजको बिरुवा / बेर्ना (१०० बोट मुठा)", nameEn: "Onion Seedlings Bundle (Pyaj Biruwa)", brand: "Local Nursery", pack: "१०० बोट मुठा", price: 50, category: "seedlings", animals: ["farming"], icon: "🧅", seasonal: true, tags: "biruwa pyaj onion berna" },
+      { id: 54, nameNp: "सृजना गोलभेडाको बिरुवा (सेल ट्रे)", nameEn: "Srijana Hybrid Tomato Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 4, category: "seedlings", animals: ["farming"], icon: "🍅", seasonal: true, tags: "biruwa golbheda tamatar tomato" },
+      { id: 55, nameNp: "अकबरे खुर्सानीको बिरुवा", nameEn: "Akabare (Dalle) Chili Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 5, category: "seedlings", animals: ["farming"], icon: "🌶️", seasonal: true, tags: "biruwa akabare khursani dalle" },
+      { id: 56, nameNp: "भेडे खुर्सानीको बिरुवा", nameEn: "Capsicum / Bell Pepper Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 3, category: "seedlings", animals: ["farming"], icon: "🫑", seasonal: true, tags: "biruwa bhede khursani capsicum" },
+      { id: 57, nameNp: "लोकल खुर्सानीको बिरुवा", nameEn: "Local Hot Chili Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 2, category: "seedlings", animals: ["farming"], icon: "🌶️", seasonal: true, tags: "biruwa khursani chili" },
+      { id: 58, nameNp: "भण्टाको बिरुवा (हाइब्रिड)", nameEn: "Brinjal / Eggplant Seedling", brand: "Local Nursery", pack: "प्रति बोट", price: 2, category: "seedlings", animals: ["farming"], icon: "🍆", seasonal: true, tags: "biruwa bhanta brinjal" },
+      { id: 59, nameNp: "रायो सागको बिरुवा (मार्फा / खुमल)", nameEn: "Rayo Mustard Green Seedling Bundle", brand: "Local Nursery", pack: "१०० बोट मुठा", price: 40, category: "seedlings", animals: ["farming"], icon: "🥬", seasonal: true, tags: "biruwa rayo saag" },
+      { id: 60, nameNp: "काँक्रा / करेला / लौकाको बिरुवा (पोलिपट)", nameEn: "Hybrid Cucumber / Gourd Polybag Plant", brand: "Local Nursery", pack: "प्रति पोलिपट", price: 15, category: "seedlings", animals: ["farming"], icon: "🥒", seasonal: true, tags: "biruwa kankra karela lauka" },
+
+      // F. कुकुर र बिरालोको हेरचाह (pets - 7 items)
+      { id: 61, nameNp: "भिर्ब्याक मिल्प्रो कुकुरको जुकाको ट्याब्लेट", nameEn: "Virbac Milpro Dog Dewormer Tablet", brand: "Virbac", pack: "१ ट्याब्लेट", price: 450, category: "pets", animals: ["pets"], icon: "🐶", tags: "kukur dog juka" },
+      { id: 62, nameNp: "हिमालय इरिना-इपी किर्ना पाउडर", nameEn: "Himalaya Erina-EP Anti-Tick & Flea Powder", brand: "Himalaya", pack: "१५० ग्राम", price: 400, category: "pets", animals: ["pets"], icon: "🐾", tags: "kukur kirna tick powder" },
+      { id: 63, nameNp: "ड्रुल्स क्याल्सियम बोन (कुकुरको लागि)", nameEn: "Drools Absolute Calcium Bone", brand: "Drools", pack: "३०० ग्राम", price: 620, category: "pets", animals: ["pets"], icon: "🦴", tags: "kukur calcium bone" },
+      { id: 64, nameNp: "भिर्ब्याक भिटाबेस्ट डर्म झोल (रौं र छाला)", nameEn: "Virbac Vitabest Derm Omega 6 & 3", brand: "Virbac", pack: "२५० मि.लि.", price: 1120, category: "pets", animals: ["pets"], icon: "🧴", tags: "kukur biralo skin coat" },
+      { id: 65, nameNp: "रोयल क्यानिन किटेन बिरालोको खाना", nameEn: "Royal Canin Kitten Dry Cat Food", brand: "Royal Canin", pack: "४०० ग्राम", price: 900, category: "pets", animals: ["pets"], icon: "🐱", tags: "biralo cat food" },
+      { id: 66, nameNp: "रिफ्लेक्स प्लस कुकुरको खाना", nameEn: "Reflex Plus Adult Dog Food (Salmon)", brand: "Reflex", pack: "३ केजी प्याक", price: 1650, category: "pets", animals: ["pets"], icon: "🐕", tags: "kukur dog food" },
+      { id: 67, nameNp: "इपिओटिक कान सफा गर्ने झोल", nameEn: "Epiotic Salicylic Ear Cleaner", brand: "Virbac", pack: "५० मि.लि.", price: 250, category: "pets", animals: ["pets"], icon: "💧", tags: "kukur biralo ear kan" },
+
+      // G. बीउ र कृषि उपकरण (tools - 12 items)
+      { id: 68, nameNp: "लोकल काउलीको बीउ", nameEn: "Local Cauliflower Vegetable Seeds", brand: "Nepal Agro", pack: "१० ग्राम प्याकेट", price: 100, category: "tools", animals: ["farming"], icon: "🌱", tags: "biu seed kauli" },
+      { id: 69, nameNp: "ब्रोकाउली हरियो बीउ", nameEn: "Green Sprouting Broccoli Seeds", brand: "Nepal Agro", pack: "१० ग्राम प्याकेट", price: 120, category: "tools", animals: ["farming"], icon: "🌱", tags: "biu seed broccoli" },
+      { id: 70, nameNp: "मार्फा रायो सागको बीउ", nameEn: "Marpha Broad Leaf Mustard Seeds", brand: "Nepal Agro", pack: "५ ग्राम प्याकेट", price: 60, category: "tools", animals: ["farming"], icon: "🌱", tags: "biu seed rayo" },
+      { id: 71, nameNp: "४० दिने मुलाको बीउ", nameEn: "40-Days Radish (Mula) Seeds", brand: "Nepal Agro", pack: "२० ग्राम प्याकेट", price: 60, category: "tools", animals: ["farming"], icon: "🌱", tags: "biu seed mula" },
+      { id: 72, nameNp: "नर्सरी प्रो-ट्रे (९८ प्वाल - १० पिस)", nameEn: "Nursery Pro-Tray 98 Cavity (Pack of 10)", brand: "Agri Pro", pack: "१० पिस सेट", price: 900, category: "tools", animals: ["farming"], icon: "🪴", tags: "tray nursery biruwa" },
+      { id: 73, nameNp: "म्यानुअल न्यापस्याक स्प्रेयर (१६ लिटर)", nameEn: "Manual Knapsack Sprayer 16L", brand: "Aspee", pack: "१ थान", price: 4200, category: "tools", animals: ["farming"], icon: "💦", tags: "sprayer pump bishadi" },
+      { id: 74, nameNp: "रिचार्जेबल ब्याट्री स्प्रेयर (१६ लिटर)", nameEn: "2-in-1 Rechargeable Battery Sprayer 16L", brand: "Balwaan", pack: "१ थान", price: 3999, category: "tools", animals: ["farming"], icon: "🔋", tags: "sprayer battery pump" },
+      { id: 75, nameNp: "सिल्भर-ब्ल्याक मल्चिङ प्लास्टिक", nameEn: "Mulch Film Silver-Black (400m Roll)", brand: "Agri Film", pack: "४०० मिटर रोल", price: 3200, category: "tools", animals: ["farming"], icon: "🎞️", tags: "mulching plastic" },
+      { id: 76, nameNp: "शेड नेट ५०% हरियो जाली", nameEn: "Green Shade Net 50% (3x50m Roll)", brand: "Agri Net", pack: "३×५० मिटर", price: 2600, category: "tools", animals: ["farming"], icon: "🕸️", tags: "shade net jali" },
+      { id: 77, nameNp: "बर्डिजो बन्ध्याकरण यन्त्र (९ इन्च)", nameEn: "Burdizzo Bloodless Castrator 9\" SS", brand: "Vet Tools", pack: "१ थान", price: 4800, category: "tools", animals: ["cattle", "goat"], icon: "🔧", tags: "castrator bakhra khasi" },
+      { id: 78, nameNp: "डिस्पोजेबल सिरिन्ज ५ मि.लि. (१०० पिस)", nameEn: "Dispo Van 5ml Syringe with Needle", brand: "HMD", pack: "१०० पिस बक्स", price: 1100, category: "tools", animals: ["cattle", "goat", "poultry"], icon: "💉", tags: "syringe sui" },
+      { id: 79, nameNp: "अटोमेटिक भ्याक्सिनेटर गन (२ मि.लि.)", nameEn: "Automatic Vaccinator Gun 2ml", brand: "Vet Tools", pack: "१ थान", price: 3600, category: "tools", animals: ["poultry", "cattle"], icon: "🔫", tags: "vaccinator gun khop" },
+    ];
+
+    const CATEGORIES = [
+      { id: "All", en: "All", np: "सबै" },
+      { id: "medicines", en: "पशु औषधि", np: "पशु औषधि" },
+      { id: "vaccines", en: "खोपहरू", np: "खोपहरू" },
+      { id: "supplements", en: "भिटामिन/क्याल्सियम", np: "भिटामिन/क्याल्सियम" },
+      { id: "feed", en: "दाना", np: "दाना" },
+      { id: "seedlings", en: "बिरुवा", np: "बिरुवा" },
+      { id: "pets", en: "कुकुर-बिरालो", np: "कुकुर-बिरालो" },
+      { id: "tools", en: "बीउ र उपकरण", np: "बीउ र उपकरण" },
+    ];
+
+    const ANIMAL_LABELS = {
+      cattle: { en: "Cattle & Dairy (गाई/भैंसी)", np: "गाई र भैंसी" },
+      goat: { en: "Goats & Sheep (बाख्रा/भेडा)", np: "बाख्रा र भेडा" },
+      poultry: { en: "Poultry (कुखुरा पालन)", np: "कुखुरा पालन" },
+      pigfish: { en: "Pig & Fish (बंगुर र माछा)", np: "बंगुर र माछा" },
+      pets: { en: "Dogs & Cats (कुकुर र बिरालो)", np: "कुकुर र बिरालो" },
+      farming: { en: "Vegetable Farming (तरकारी खेती)", np: "तरकारी खेती र बीउ" },
+    };
+
+    const FAQS = [
+      {
+        qEn: "Are all veterinary medicines at Garaukalika Agrovet Center genuine?",
+        aEn: "Yes. We source 100% authentic, sealed, and fresh-batch veterinary medicines directly from authorized national and international distributors.",
+        qNp: "के गराउकालिका एग्रोभेट सेन्टरमा पाइने सबै पशु औषधिहरू सक्कली हुन्छन्?",
+        aNp: "हजुर, हामी अधिकृत वितरकहरूबाट सिधै १००% सक्कली र म्याद भएका पशु औषधिहरू मात्र बिक्री गर्छौं।",
+      },
+      {
+        qEn: "How do you store and pack livestock & poultry vaccines?",
+        aEn: "All vaccines (Ranikhet, IB, Coryza, Fowl Typhoid, etc.) are stored in dedicated 2°C–8°C refrigerators and packed with ice packs so they stay effective until you reach your farm.",
+        qNp: "पशु तथा कुखुराका खोपहरू कसरी भण्डारण र प्याक गरिन्छ?",
+        aNp: "सबै खोपहरू २°C–८°C फ्रिजमा सुरक्षित राखिन्छ र फार्मसम्म पुर्‍याउन आइस-प्याक सहित दिइन्छ।",
+      },
+      {
+        qEn: "Are vegetable seedlings (Biruwa) available year-round?",
+        aEn: "Vegetable seedlings like Cauliflower (Cauli), Cabbage (Banda), Broccoli, Onion (Pyaj), and Tomato are available seasonally. Please call or WhatsApp ahead for large farm bookings.",
+        qNp: "के तरकारीका बिरुवा (काउली, बन्दा, प्याज) सधैं उपलब्ध हुन्छन्?",
+        aNp: "काउली, बन्दा, ब्रोकाउली, प्याज र गोलभेडाका बिरुवा मौसम अनुसार उपलब्ध हुन्छन्। धेरै परिमाणमा चाहिएमा कृपया ह्वाट्सएप वा फोनमार्फत अग्रिम बुकिङ गर्नुहोस्।",
+      },
+      {
+        qEn: "Do you offer bulk rates for Poultry & Cattle Feed (Dana)?",
+        aEn: "Yes! We supply both retail and bulk sacks (50 kg) of Shakti, Sunaulo, Vanjula, Meen Dana, and Birat Feed with special farm rates in Waling & Syangja.",
+        qNp: "के कुखुरा र गाईभैंसीको दानामा थोक (बल्क) मूल्य उपलब्ध छ?",
+        aNp: "हजुर, हामी वालिङ र स्याङ्जाका फार्महरूका लागि ५० केजी बोराको थोक र खुद्रा दुवै दरमा दाना उपलब्ध गराउँछौं।",
+      },
+      {
+        qEn: "How can I order via WhatsApp and pay?",
+        aEn: "Add items to your Inquiry Cart and click 'Send Order on WhatsApp'. We accept Cash on Delivery (Waling/Syangja), eSewa, Khalti, and Fonepay/Bank Transfer.",
+        qNp: "ह्वाट्सएपबाट कसरी अर्डर र भुक्तानी गर्ने?",
+        aNp: "अर्डर सूचीमा सामान थप्नुहोस् र 'ह्वाट्सएपमा अर्डर पठाउनुहोस्' मा क्लिक गर्नुहोस्। हामी Cash on Delivery, eSewa, Khalti र Fonepay स्वीकार गर्छौं।",
+      },
+    ];
+
+    // --- State ---
+    let selectedCategory = "All";
+    let selectedAnimal = null;
+    let visibleCount = 16;
+    let cart = [];
+    let currentLang = "en";
+
+    // --- Bilingual Dictionary ---
+    const I18N = {
+      en: {
+        locTop: "Mirdi, near Sagarmatha School, Waling, Syangja",
+        hoursTop: "Open Daily: 6:30 AM – 7:30 PM",
+        brandName: "Garaukalika Agrovet Center",
+        brandTagline: "Animal Medical Store & Agrovet",
+        navHome: "Home",
+        navProducts: "Products",
+        navServices: "Services",
+        navAbout: "About Us",
+        navFaq: "FAQ",
+        navContact: "Contact",
+        navCart: "Inquiry Cart",
+        heroBadge: "Mirdi, Near Sagarmatha School, Waling, Syangja",
+        heroTitle: "Trusted Animal Healthcare & Agrovet Center in Waling",
+        heroSubtitle: "Genuine veterinary medicines, temperature-controlled cold-chain vaccines, animal healthcare supplements, and reliable agrovet supplies with honest guidance for farmers and pet owners.",
+        btnBrowse: "Browse 79+ Products",
+        btnOrderWa: "Order on WhatsApp",
+        heroCardLabel: "Direct Vet Support",
+        heroCardTitle: "Need Dosage or Prescription Help?",
+        heroPoint1: "Send a photo of your veterinarian's prescription on WhatsApp for quick packing.",
+        heroPoint2: "Temperature-controlled 2°C–8°C cold-chain storage for livestock & poultry vaccines.",
+        heroPoint3: "Honest retail & farm supply serving Waling and Syangja daily.",
+        btnCallNow: "Call Store: +977 9763245296",
+        badge1Title: "Genuine Medicines",
+        badge1Sub: "100% authentic & fresh batch",
+        badge2Title: "Cold-Chain Vaccines",
+        badge2Sub: "Strict 2°C–8°C refrigeration",
+        badge3Title: "Vet Guidance",
+        badge3Sub: "Honest dosage & care advice",
+        animalBadge: "Browse by Animal & Farming",
+        animalTitle: "Select Category",
+        animalSub: "Click any card below to quickly filter matching medicines, vaccines, feeds, or supplies.",
+        aniCattle: "Cattle & Dairy",
+        aniCattleSub: "गाई / भैंसी",
+        aniGoat: "Goats & Sheep",
+        aniGoatSub: "बाख्रा / भेडा",
+        aniPoultry: "Poultry",
+        aniPoultrySub: "कुखुरा पालन",
+        aniPigFish: "Pig & Fish",
+        aniPigFishSub: "बंगुर र माछा",
+        aniPets: "Dogs & Cats",
+        aniPetsSub: "कुकुर र बिरालो",
+        aniFarming: "Vegetable Farming",
+        aniFarmingSub: "तरकारी खेती र बीउ",
+        catBadge: "Product Catalog",
+        catTitle: "All Agrovet & Veterinary Products",
+        sortDefault: "Sort: Default",
+        sortLowHigh: "Price: Low to High",
+        sortHighLow: "Price: High to Low",
+        filteringAnimal: "Showing products for:",
+        showAllAnimals: "Show All",
+        emptyTitle: "No matching products found",
+        emptySub: "Try clearing your search or contact us on WhatsApp — we stock many more items in-store.",
+        btnReset: "Reset Filters",
+        srvBadge: "Our Services",
+        srvTitle: "Complete Support for Farmers & Pet Owners",
+        srvSub: "Practical advice, reliable cold-chain vaccines, and seasonal agricultural supplies under one roof.",
+        srv1Title: "Veterinary Medicine & Dosage Guidance",
+        srv1Desc: "Clear dosage instructions, deworming schedules, and prescription fulfillment for livestock and pets.",
+        srv2Title: "Cold-Chain Vaccination Support",
+        srv2Desc: "Strict 2°C–8°C vaccine storage for Ranikhet, IB, Coryza, and livestock vaccines with ice-pack packing.",
+        srv3Title: "Livestock & Poultry Care Advice",
+        srv3Desc: "Practical nutrition, mineral supplementation, and poultry feed (dana) planning for healthy farm growth.",
+        srv4Title: "Seasonal Seeds & Nursery Supply",
+        srv4Desc: "Healthy seasonal vegetable seedlings (biruwa) and quality seeds available for kitchen gardens and commercial farms.",
+        aboutBadge: "About Us",
+        aboutTitle: "Family-Run Agrovet Serving Waling & Syangja",
+        aboutDesc1: "Run by proprietors Durga Pangeni and his son Utsab Pangeni, Garaukalika Agrovet Center is committed to serving livestock farmers, poultry growers, vegetable farmers, and pet owners in Mirdi, Waling, and across Syangja district.",
+        aboutDesc2: "Located in Mirdi near Sagarmatha School, we focus on 100% genuine stock, reliable cold-chain vaccine storage, and honest, practical advice so every farmer gets dependable results at fair prices.",
+        ownersLabel: "Proprietors",
+        ownersNames: "Durga Pangeni & Utsab Pangeni",
+        ownersSub: "Garaukalika Agrovet Center",
+        fullAddress: "Mirdi, near Sagarmatha School, Waling, Syangja, Nepal",
+        brandsTitle: "Trusted Partner Brands",
+        brandsSub: "We stock genuine veterinary medicines, vaccines, supplements, and feeds from leading brands.",
+        faqBadge: "Common Questions",
+        faqTitle: "Frequently Asked Questions",
+        contactBadge: "Visit or Contact Us",
+        contactTitle: "Garaukalika Agrovet Center",
+        contactSub: "Visit our store in Mirdi, Waling, call us directly, or send a quick inquiry below.",
+        addrLabel: "Store Address",
+        phoneLabel: "Phone & WhatsApp",
+        hoursLabel: "Opening Hours",
+        callShort: "Call Now",
+        mapTitle: "Find Us on Google Maps",
+        openMap: "Open Map ↗",
+        formTitle: "Send a Quick Inquiry",
+        formSub: "Ask about medicine availability, vaccines, feed, or seasonal seedlings.",
+        lblName: "Your Name *",
+        lblPhone: "Phone / WhatsApp Number *",
+        lblMsg: "Message / Required Items *",
+        btnSendInq: "Send Inquiry",
+        footerDesc: "Trusted animal medical store and agrovet center in Mirdi, Waling, Syangja offering genuine veterinary medicines, cold-chain vaccines, and farm supplies.",
+        footerLinks: "Quick Links",
+        footerCats: "Categories",
+        footerPay: "Accepted Payments",
+        disclaimerTitle: "Veterinary Medical Disclaimer:",
+        disclaimerText: "Product information and prices on this website are for general reference and may vary slightly with market updates. Prescription veterinary medicines, antibiotics, and vaccines should only be used under the guidance of a qualified veterinarian.",
+        cartTitle: "Your Inquiry Cart",
+        cartSub: "Review items & send order on WhatsApp",
+        cartTotalLabel: "Estimated Total:",
+        btnSendWaCart: "Send Order on WhatsApp",
+      },
+      np: {
+        locTop: "मिर्दी, सगरमाथा स्कूल नजिक, वालिङ, स्याङ्जा",
+        hoursTop: "दैनिक खुला: बिहान ६:३० – बेलुका ७:३०",
+        brandName: "गराउकालिका एग्रोभेट सेन्टर",
+        brandTagline: "पशु औषधि पसल तथा एग्रोभेट सेन्टर",
+        navHome: "गृहपृष्ठ",
+        navProducts: "उत्पादनहरू",
+        navServices: "सेवाहरू",
+        navAbout: "हाम्रो बारेमा",
+        navFaq: "प्रश्नोत्तर",
+        navContact: "सम्पर्क",
+        navCart: "अर्डर सूची",
+        heroBadge: "मिर्दी, सगरमाथा स्कूल नजिक, वालिङ, स्याङ्जा",
+        heroTitle: "वालिङमा विश्वसनीय पशु स्वास्थ्य तथा एग्रोभेट सेन्टर",
+        heroSubtitle: "सक्कली पशु औषधि, चिस्यानयुक्त कोल्ड-चेन खोप, पशु स्वास्थ्य सप्लिमेन्ट र किसान तथा घरपालुवा जनावर धनीहरूका लागि भरपर्दो एग्रोभेट सामग्रीहरू।",
+        btnBrowse: "७९+ उत्पादन हेर्नुहोस्",
+        btnOrderWa: "ह्वाट्सएपमा अर्डर गर्नुहोस्",
+        heroCardLabel: "प्रत्यक्ष पशु प्राविधिक सहयोग",
+        heroCardTitle: "औषधिको मात्रा वा प्रेस्क्रिप्शन सहयोग चाहिन्छ?",
+        heroPoint1: "पशु चिकित्सकको प्रेस्क्रिप्शनको फोटो ह्वाट्सएपमा पठाउनुहोस्।",
+        heroPoint2: "पशु तथा कुखुराको खोपका लागि २°C–८°C सुरक्षित कोल्ड-चेन भण्डारण।",
+        heroPoint3: "वालिङ र स्याङ्जाका किसानका लागि दैनिक इमानदार सेवा र उचित मूल्य।",
+        btnCallNow: "फोन गर्नुहोस्: +977 9763245296",
+        badge1Title: "सक्कली औषधि",
+        badge1Sub: "१००% प्रमाणित र ताजा ब्याच",
+        badge2Title: "कोल्ड-चेन खोप",
+        badge2Sub: "सुरक्षित २°C–८°C चिस्यान",
+        badge3Title: "प्राविधिक सल्लाह",
+        badge3Sub: "सही मात्रा र हेरचाह मार्गदर्शन",
+        animalBadge: "पशु र खेती अनुसार छान्नुहोस्",
+        animalTitle: "वर्ग छान्नुहोस्",
+        animalSub: "तलको कुनै पनि कार्डमा क्लिक गरी सम्बन्धित औषधि, खोप, दाना वा बिरुवा हेर्नुहोस्।",
+        aniCattle: "गाई र भैंसी",
+        aniCattleSub: "Cattle & Dairy",
+        aniGoat: "बाख्रा र भेडा",
+        aniGoatSub: "Goats & Sheep",
+        aniPoultry: "कुखुरा पालन",
+        aniPoultrySub: "Poultry",
+        aniPigFish: "बंगुर र माछा",
+        aniPigFishSub: "Pig & Fish",
+        aniPets: "कुकुर र बिरालो",
+        aniPetsSub: "Dogs & Cats",
+        aniFarming: "तरकारी खेती",
+        aniFarmingSub: "Vegetable Farming",
+        catBadge: "उत्पादन सूची",
+        catTitle: "सबै एग्रोभेट तथा पशु औषधि उत्पादनहरू",
+        sortDefault: "क्रम: सामान्य",
+        sortLowHigh: "मूल्य: कम देखि बढी",
+        sortHighLow: "मूल्य: बढी देखि कम",
+        filteringAnimal: "छानिएको वर्ग:",
+        showAllAnimals: "सबै देखाउनुहोस्",
+        emptyTitle: "कुनै मिल्दो उत्पादन भेटिएन",
+        emptySub: "खोजी शब्द सफा गर्नुहोस् वा ह्वाट्सएपमा सम्पर्क गर्नुहोस् — पसलमा अरू धेरै सामग्री उपलब्ध छन्।",
+        btnReset: "फिल्टर रिसेट गर्नुहोस्",
+        srvBadge: "हाम्रा सेवाहरू",
+        srvTitle: "किसान र घरपालुवा जनावर धनीहरूका लागि पूर्ण सहयोग",
+        srvSub: "एउटै छानामुनि व्यावहारिक सल्लाह, सुरक्षित कोल्ड-चेन खोप र मौसमी कृषि सामग्रीहरू।",
+        srv1Title: "पशु औषधि र मात्रा परामर्श",
+        srv1Desc: "पशु र घरपालुवा जनावरका लागि सही मात्रा, जुकाको तालिका र प्रेस्क्रिप्शन अनुसार औषधि।",
+        srv2Title: "कोल्ड-चेन खोप सेवा",
+        srv2Desc: "रानीखेत, ब्रोन्काइटिस र पशु खोपका लागि २°C–८°C फ्रिज र आइस-प्याक सहित सुरक्षित प्याकिङ।",
+        srv3Title: "पशु तथा कुखुरा पालन सल्लाह",
+        srv3Desc: "स्वस्थ वृद्धिका लागि सन्तुलित पोषण, मिनरल र कुखुराको दाना छनोटमा सहयोग।",
+        srv4Title: "मौसमी बीउ र नर्सरी बिरुवा",
+        srv4Desc: "करेसाबारी र व्यावसायिक खेतीका लागि स्वस्थ मौसमी तरकारीका बिरुवा र बीउबिजन।",
+        aboutBadge: "हाम्रो बारेमा",
+        aboutTitle: "वालिङ र स्याङ्जाको विश्वसनीय पारिवारिक एग्रोभेट",
+        aboutDesc1: "सञ्चालक दुर्गा पंगेनी र छोरा उत्सव पंगेनीद्वारा सञ्चालित गराउकालिका एग्रोभेट सेन्टर मिर्दी, वालिङ तथा सम्पूर्ण स्याङ्जाका पशुपालक, कुखुरापालक, तरकारी किसान र घरपालुवा जनावर धनीहरूको सेवामा समर्पित छ।",
+        aboutDesc2: "मिर्दीस्थित सगरमाथा स्कूल नजिक अवस्थित हाम्रो पसलमा १००% सक्कली सामान, सुरक्षित कोल्ड-चेन खोप र उचित मूल्यमा इमानदार सल्लाह उपलब्ध छ।",
+        ownersLabel: "सञ्चालकहरू",
+        ownersNames: "दुर्गा पंगेनी र उत्सव पंगेनी",
+        ownersSub: "गराउकालिका एग्रोभेट सेन्टर",
+        fullAddress: "मिर्दी, सगरमाथा स्कूल नजिक, वालिङ, स्याङ्जा, नेपाल",
+        brandsTitle: "विश्वसनीय साझेदार ब्रान्डहरू",
+        brandsSub: "हामी प्रतिष्ठित राष्ट्रिय तथा अन्तर्राष्ट्रिय ब्रान्डका सक्कली सामानहरू बिक्री गर्छौं।",
+        faqBadge: "धेरै सोधिने प्रश्नहरू",
+        faqTitle: "प्रायः सोधिने प्रश्न र उत्तरहरू",
+        contactBadge: "सम्पर्क र ठेगाना",
+        contactTitle: "गराउकालिका एग्रोभेट सेन्टर",
+        contactSub: "मिर्दी, वालिङको हाम्रो पसलमा आउनुहोस्, फोन गर्नुहोस् वा तल सन्देश पठाउनुहोस्।",
+        addrLabel: "पसलको ठेगाना",
+        phoneLabel: "फोन र ह्वाट्सएप",
+        hoursLabel: "खुल्ने समय",
+        callShort: "फोन गर्नुहोस्",
+        mapTitle: "गुगल म्यापमा हेर्नुहोस्",
+        openMap: "म्याप खोल्नुहोस् ↗",
+        formTitle: "छिटो सोधपुछ पठाउनुहोस्",
+        formSub: "औषधि, खोप, दाना वा मौसमी बिरुवाको उपलब्धताबारे सोध्नुहोस्।",
+        lblName: "तपाईंको नाम *",
+        lblPhone: "फोन / ह्वाट्सएप नम्बर *",
+        lblMsg: "सन्देश / चाहिने सामानको विवरण *",
+        btnSendInq: "सन्देश पठाउनुहोस्",
+        footerDesc: "मिर्दी, वालिङ, स्याङ्जामा सक्कली पशु औषधि, कोल्ड-चेन खोप र कृषि सामग्री उपलब्ध गराउने विश्वसनीय एग्रोभेट सेन्टर।",
+        footerLinks: "छिटो लिङ्कहरू",
+        footerCats: "वर्गहरू",
+        footerPay: "भुक्तानी माध्यमहरू",
+        disclaimerTitle: "पशु चिकित्सा सूचना:",
+        disclaimerText: "यस वेबसाइटमा दिइएको जानकारी र मूल्य सामान्य सन्दर्भका लागि मात्र हो र बजार अनुसार थोरै फरक पर्न सक्छ। एन्टिबायोटिक, प्रेस्क्रिप्शन औषधि र खोपहरू योग्य पशु चिकित्सकको सल्लाह अनुसार मात्र प्रयोग गर्नुहोस्।",
+        cartTitle: "तपाईंको अर्डर सूची",
+        cartSub: "सामान र अनुमानित मूल्य जाँच गरी ह्वाट्सएपमा पठाउनुहोस्",
+        cartTotalLabel: "अनुमानित जम्मा:",
+        btnSendWaCart: "ह्वाट्सएपमा अर्डर पठाउनुहोस्",
+      },
+    };
+
+    // --- Language Switcher ---
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const btnEn = document.getElementById("btn-lang-en");
+      const btnNp = document.getElementById("btn-lang-np");
+      if (lang === "en") {
+        btnEn.className = "px-3 py-0.5 rounded-full text-xs font-bold bg-white text-agro-deep transition cursor-pointer";
+        btnNp.className = "px-3 py-0.5 rounded-full text-xs font-bold text-white hover:text-emerald-200 transition cursor-pointer";
+      } else {
+        btnNp.className = "px-3 py-0.5 rounded-full text-xs font-bold bg-white text-agro-deep transition cursor-pointer";
+        btnEn.className = "px-3 py-0.5 rounded-full text-xs font-bold text-white hover:text-emerald-200 transition cursor-pointer";
+      }
+
+      renderCategoryTabs();
+      renderProducts();
+      renderFaqs();
+      updateCartUI();
+      showToast(lang === "np" ? "भाषा नेपालीमा परिवर्तन गरियो" : "Language switched to English");
+    }
+
+    // --- Category Tabs with Live Counts ---
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat.id;
+        const count = cat.id === "All" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat.id).length;
+        const label = currentLang === "np" ? cat.np : cat.en;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+            active
+              ? "bg-agro text-white border-agro shadow-sm"
+              : "bg-mintbg text-slate-700 border-slate-200 hover:border-agro hover:text-agro-deep"
+          }">
+            <span>${label}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-200/80 text-slate-600"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleFilterChange() {
+      visibleCount = 16;
+      renderProducts();
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      selectedAnimal = null;
+      visibleCount = 16;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function jumpToCategory(catId) {
+      selectCategory(catId);
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterByAnimal(animal) {
+      selectedAnimal = animal;
+      selectedCategory = "All";
+      visibleCount = 16;
+      renderCategoryTabs();
+      renderProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearAnimalFilter() {
+      selectedAnimal = null;
+      visibleCount = 16;
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = "All";
+      selectedAnimal = null;
+      visibleCount = 16;
+      document.getElementById("product-search").value = "";
+      document.getElementById("product-sort").value = "default";
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function showMoreProducts() {
+      visibleCount += 16;
+      renderProducts();
+    }
+
+    function showAllProducts() {
+      visibleCount = PRODUCTS.length;
+      renderProducts();
+    }
+
+    // --- Render Product Grid (Nepali Name Prominent + Real Price in रू + Inline Qty Controls) ---
+    function renderProducts() {
+      const query = document.getElementById("product-search").value.trim().toLowerCase();
+      const sortBy = document.getElementById("product-sort").value;
+      const banner = document.getElementById("active-animal-banner");
+      const animalNameEl = document.getElementById("active-animal-name");
+
+      if (selectedAnimal) {
+        banner.classList.remove("hidden");
+        const aniObj = ANIMAL_LABELS[selectedAnimal];
+        animalNameEl.textContent = aniObj ? (currentLang === "np" ? aniObj.np : aniObj.en) : selectedAnimal;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      let filtered = PRODUCTS.filter((p) => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchAnimal = !selectedAnimal || p.animals.includes(selectedAnimal);
+        const matchSearch =
+          !query ||
+          p.nameNp.toLowerCase().includes(query) ||
+          p.nameEn.toLowerCase().includes(query) ||
+          p.brand.toLowerCase().includes(query) ||
+          p.pack.toLowerCase().includes(query) ||
+          p.tags.toLowerCase().includes(query);
+        return matchCat && matchAnimal && matchSearch;
+      });
+
+      // Sort
+      if (sortBy === "price-asc") {
+        filtered = [...filtered].sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        filtered = [...filtered].sort((a, b) => b.price - a.price);
+      }
+
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-products");
+      const countInfo = document.getElementById("product-count-info");
+      const pagination = document.getElementById("pagination-controls");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        pagination.innerHTML = "";
+        countInfo.textContent = currentLang === "np" ? "० उत्पादन भेटियो" : "0 products found";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const toShow = filtered.slice(0, visibleCount);
+      countInfo.textContent =
+        currentLang === "np"
+          ? `${filtered.length} मध्ये ${toShow.length} उत्पादन देखाइँदैछ`
+          : `Showing ${toShow.length} of ${filtered.length} products`;
+
+      const inStockLabel = currentLang === "np" ? "उपलब्ध छ" : "In Stock";
+      const addBtnLabel = currentLang === "np" ? "+ अर्डरमा थप्नुहोस्" : "+ Add to Order";
+
+      grid.innerHTML = toShow
+        .map((p) => {
+          const catObj = CATEGORIES.find((c) => c.id === p.category);
+          const catLabel = catObj ? catObj.np : p.category;
+          const cartItem = cart.find((i) => i.id === p.id);
+          const waText = encodeURIComponent(`Namaste Garaukalika Agrovet Center, I would like to order: ${p.nameNp} (${p.nameEn}) - रू ${p.price}`);
+
+          return `
+            <div class="bg-mintbg border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between hover:shadow-md hover:border-agro/60 transition">
+              <div>
+                <!-- Top Badges -->
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-agro-light text-agro-deep">${catLabel}</span>
+                  <div class="flex items-center gap-1">
+                    ${p.coldChain ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-medblue-light text-medblue">❄️ Cold-Chain</span>` : ``}
+                    ${p.seasonal ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🌱 मौसमी</span>` : ``}
+                  </div>
+                </div>
+
+                <!-- Icon Header -->
+                <div class="h-20 rounded-xl bg-white border border-slate-100 flex items-center justify-center text-4xl mb-3 shadow-xs">
+                  ${p.icon}
+                </div>
+
+                <!-- Primary Bold Nepali Product Name -->
+                <h3 class="font-extrabold text-slate-900 text-base leading-snug">${p.nameNp}</h3>
+
+                <!-- English Name & Brand -->
+                <p class="text-xs text-slate-600 mt-1 font-medium">${p.nameEn}</p>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 mt-1.5">
+                  <span class="font-semibold text-medblue">${p.brand}</span>
+                  <span>•</span>
+                  <span>${p.pack}</span>
+                </div>
+              </div>
+
+              <!-- Price & Action Row -->
+              <div class="mt-4 pt-3.5 border-t border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-lg">रू ${p.price.toLocaleString()}</span>
+                  <span class="text-[11px] font-bold text-agro inline-flex items-center gap-1">● ${inStockLabel}</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  ${
+                    cartItem
+                      ? `
+                        <div class="flex-1 flex items-center justify-between bg-white border-2 border-agro rounded-xl px-2 py-1.5">
+                          <button onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-agro-light text-agro-deep font-extrabold hover:bg-emerald-200 cursor-pointer">−</button>
+                          <span class="text-sm font-extrabold text-agro-deep">${cartItem.qty}</span>
+                          <button onclick="updateQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-agro text-white font-extrabold hover:bg-agro-dark cursor-pointer">+</button>
+                        </div>
+                      `
+                      : `
+                        <button onclick="addToCart(${p.id})" class="flex-1 bg-agro hover:bg-agro-dark text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition cursor-pointer">
+                          ${addBtnLabel}
+                        </button>
+                      `
+                  }
+                  <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-whatsapp/15 hover:bg-whatsapp hover:text-white text-whatsapp-dark text-sm font-bold py-2.5 px-3 rounded-xl transition" title="Order on WhatsApp">
+                    💬
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Pagination Controls
+      if (toShow.length < filtered.length) {
+        const remaining = filtered.length - toShow.length;
+        pagination.innerHTML = `
+          <button onclick="showMoreProducts()" class="bg-agro hover:bg-agro-dark text-white font-bold px-6 py-3 rounded-xl shadow-sm transition cursor-pointer text-sm">
+            ${currentLang === "np" ? `थप हेर्नुहोस् (+१६)` : `Show More (+16)`}
+          </button>
+          <button onclick="showAllProducts()" class="bg-white hover:bg-agro-50 text-agro-deep border-2 border-agro font-bold px-6 py-3 rounded-xl transition cursor-pointer text-sm">
+            ${currentLang === "np" ? `सबै ${filtered.length} उत्पादन हेर्नुहोस्` : `Show All ${filtered.length} Products (${remaining} more)`}
+          </button>
+        `;
+      } else {
+        pagination.innerHTML = "";
+      }
+    }
+
+    // --- Render Bilingual FAQs ---
+    function renderFaqs() {
+      const container = document.getElementById("faq-container");
+      container.innerHTML = FAQS.map((item, idx) => {
+        const q = currentLang === "np" ? item.qNp : item.qEn;
+        const a = currentLang === "np" ? item.aNp : item.aEn;
+        return `
+          <div class="bg-mintbg border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(${idx})" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:bg-emerald-50/50 transition cursor-pointer text-sm sm:text-base">
+              <span>${q}</span>
+              <span id="faq-icon-${idx}" class="text-xl text-agro font-bold ml-4 shrink-0">+</span>
+            </button>
+            <div id="faq-body-${idx}" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+              ${a}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden");
+      icon.textContent = isHidden ? "−" : "+";
+    }
+
+    // --- Inquiry Cart Logic (With Live Total in रू) ---
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      renderProducts();
+      showToast(currentLang === "np" ? `"${product.nameNp}" अर्डर सूचीमा थपियो` : `Added "${product.nameNp}" to Cart`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      updateCartUI();
+      renderProducts();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cart-badge").textContent = totalItems;
+      document.getElementById("cart-total-price").textContent = `रू ${totalPrice.toLocaleString()}`;
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-14 text-slate-400">
+            <p class="text-4xl mb-2">🛒</p>
+            <p class="font-semibold text-slate-600">${currentLang === "np" ? "तपाईंको अर्डर सूची खाली छ" : "Your Inquiry Cart is empty"}</p>
+            <p class="text-xs mt-1">${currentLang === "np" ? "ह्वाट्सएप अर्डर बनाउन उत्पादनहरू थप्नुहोस्।" : "Add products from the catalog to send a quick WhatsApp order."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart
+        .map((item) => {
+          const lineTotal = item.price * item.qty;
+          return `
+            <div class="bg-mintbg border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 truncate">${item.nameNp}</p>
+                <p class="text-[11px] text-slate-500 truncate">${item.nameEn}</p>
+                <p class="text-xs font-bold text-amber-700 mt-0.5">रू ${item.price.toLocaleString()} × ${item.qty} = रू ${lineTotal.toLocaleString()}</p>
+                <button onclick="removeFromCart(${item.id})" class="text-[11px] text-red-600 hover:underline mt-0.5 cursor-pointer">${currentLang === "np" ? "हटाउनुहोस्" : "Remove"}</button>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="updateQty(${item.id}, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">−</button>
+                <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openCart() {
+      document.getElementById("cart-overlay").classList.remove("hidden");
+      document.getElementById("cart-drawer").classList.remove("translate-x-full");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-overlay").classList.add("hidden");
+      document.getElementById("cart-drawer").classList.add("translate-x-full");
+    }
+
+    function sendCartToWhatsApp() {
+      if (cart.length === 0) {
+        showToast(currentLang === "np" ? "कृपया पहिले कम्तीमा एक उत्पादन थप्नुहोस्।" : "Please add at least one item to your cart first.");
+        return;
+      }
+      const name = document.getElementById("cart-customer-name").value.trim();
+      const loc = document.getElementById("cart-customer-loc").value.trim();
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      let msg = `Namaste Garaukalika Agrovet Center!%0A*नयाँ अर्डर / New Order*%0A`;
+      if (name) msg += `Name: ${encodeURIComponent(name)}%0A`;
+      if (loc) msg += `Location: ${encodeURIComponent(loc)}%0A`;
+      msg += `%0A*Items:*%0A`;
+      cart.forEach((item, idx) => {
+        const sub = item.price * item.qty;
+        msg += `${idx + 1}. ${encodeURIComponent(item.nameNp)} (${encodeURIComponent(item.nameEn)}) - Qty: ${item.qty} × रू ${item.price} = रू ${sub}%0A`;
+      });
+      msg += `%0A*Estimated Total: रू ${totalPrice.toLocaleString()}*`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+      showToast("Opening WhatsApp with your order...");
+    }
+
+    // --- Mobile Menu & Contact Form ---
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("inq-name").value.trim();
+      document.getElementById("contact-form").reset();
+      showToast(currentLang === "np" ? `धन्यवाद, ${name}! तपाईंको सन्देश प्राप्त भयो।` : `Thank you, ${name}! Your inquiry has been received.`);
+    }
+
+    // --- Toast Helper ---
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // --- Initialize ---
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCategoryTabs();
+      renderProducts();
+      renderFaqs();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
